@@ -1,24 +1,31 @@
+
 pipeline {
     agent any
 
     stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code'
+            }
+        }
+
         stage('Build') {
             steps {
-                sh 'echo Building...'
-                // put your freestyle "Execute shell" commands here
+                echo 'Starting build process'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'echo Testing...'
+                sh 'python3 --version'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'echo Deploying...'
+                echo 'Deployment completed'
             }
         }
     }
 }
+
